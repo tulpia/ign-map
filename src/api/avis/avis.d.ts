@@ -6,7 +6,7 @@ export interface AvisUser {
 export interface Avis {
   id: number;
   note: number;
-  description: string;
+  description: string | null;
   user?: AvisUser;
   created_at?: string;
 }
