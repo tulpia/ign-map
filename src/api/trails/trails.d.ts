@@ -19,7 +19,10 @@ export interface Trail {
   trace: string;
   images: Array<string>;
   stats: TrailStats;
-  avisSummary: Avis;
+  /** Only on the detail endpoint, or on the list with `include=avis`. */
+  avis?: Avis[];
+  avis_count: number;
+  /** Average note, rounded to 1 decimal; null when there is no review. */
   avis_note: number | null;
   created_at: string;
   updated_at: string;
