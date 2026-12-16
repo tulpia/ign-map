@@ -80,3 +80,8 @@ h6 {
 .leaflet-control-attribution a {
   color: var(--mantine-color-text);
 }
+
+/* Logo noir sur fond sombre : on inverse les valeurs sans changer la teinte du rouge. */
+[data-mantine-color-scheme="dark"] .appLogo {
+  filter: invert(1) hue-rotate(180deg);
+}
