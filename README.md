@@ -16,7 +16,7 @@ Le but final sera d'etre une alternative axée trail de Alltrails.
 - [x] Km-effort, ratio D+/km et durée estimée
 - [x] Trail marqué comme course + dates, recherche des courses
 - [x] Fastpack : flag + étapes dans le formulaire
-- [ ] Calculateur de gels (cible g/h, catalogue Maurten / Naak / Overstims / SiS…)
+- [x] Calculateur de gels (cible g/h, catalogue Maurten / Naak / Overstims / SiS…)
 - [ ] Plans de fastpack sur plusieurs jours (étapes, refuges, bivouac)
 
 ### Profil
@@ -61,7 +61,7 @@ Le but final sera d'etre une alternative axée trail de Alltrails.
 - [ ] Photos
 - [ ] Profil altimétrique (dépend du GPX / KML uploadé)
 - [ ] Faire le parcours (HARDCORE, à voir comment implémenter ça), voir pour faire ça hors ligne (encore plus hardcore)
-- [ ] Téléchargement du GPX
+- [x] Téléchargement du GPX
 - [ ] Balisage en direct
 - [ ] Météo
 

@@ -1,5 +1,9 @@
+// Utils
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
+
+// Components
+import TrailDetail from "../../../components/Trails/TrailDetail";
 
 // Api / query options
 import { trailQuery } from "../../../api/trails/trails.api";
@@ -11,14 +15,7 @@ function RouteComponent() {
 
   const { data: trail } = useSuspenseQuery(trailQuery(id));
 
-  if (!trail) return <div>Trail not found</div>;
-
-  return (
-    <div>
-      <h1>{trail.title}</h1>
-      <pre>{JSON.stringify(trail, null, 2)}</pre>
-    </div>
-  );
+  return <TrailDetail trail={trail} />;
 }
 
 export const Route = createFileRoute("/trails/$postId/")({
