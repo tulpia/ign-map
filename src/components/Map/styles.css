@@ -1,0 +1,50 @@
+/* Contrôles MapLibre : angles droits, filets fins, couleurs du thème suisse. */
+.ignMap .maplibregl-map {
+  font-family: var(--mantine-font-family);
+  background: var(--mantine-color-body);
+}
+
+.ignMap .maplibregl-ctrl-group {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--mantine-color-body);
+}
+
+.ignMap .maplibregl-ctrl-group button + button {
+  border-top-color: var(--mantine-color-default-border);
+}
+
+.ignMap .maplibregl-ctrl-group button:not(:disabled):hover {
+  background: var(--mantine-color-default-hover);
+}
+
+[data-mantine-color-scheme="dark"] .ignMap .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+
+.ignMap .maplibregl-ctrl-attrib {
+  background: var(--mantine-color-body);
+  color: var(--mantine-color-dimmed);
+  font-size: 0.6875rem;
+  border-radius: 0;
+}
+
+.ignMap .maplibregl-ctrl-attrib a {
+  color: var(--mantine-color-text);
+}
+
+.ignMap .maplibregl-popup-content {
+  border-radius: 0;
+  box-shadow: none;
+  border: 1px solid var(--mantine-color-default-border);
+  background: var(--mantine-color-body);
+  color: var(--mantine-color-text);
+  font-family: var(--mantine-font-family);
+  padding: 8px 28px 8px 12px;
+}
+
+.ignMap .maplibregl-ctrl-attrib.maplibregl-compact,
+.ignMap .maplibregl-ctrl-attrib-button {
+  border-radius: 0;
+}

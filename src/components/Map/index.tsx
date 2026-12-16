@@ -1,33 +1,134 @@
 // Utils (external libraries, hooks, constants)
-import { MapContainer, TileLayer } from "react-leaflet";
-import { ReactNode } from "react";
-import { LatLngExpression } from "leaflet";
+import { ReactNode, useEffect, useRef } from "react";
+import MapGL, {
+  AttributionControl,
+  Layer,
+  MapRef,
+  NavigationControl,
+  Source,
+  ViewStateChangeEvent,
+} from "react-map-gl/maplibre";
+import type { StyleSpecification } from "maplibre-gl";
+import { BASE_LAYERS, OVERLAY_IDS, OVERLAYS, TERRAIN_SOURCE } from "./layers";
+
+// Components
+import LayerSwitcher from "./LayerSwitcher";
+
+// Hooks
+import { useMapLayers } from "../../hooks/useMapLayers";
 
 // Assets
-import "./styles.scss";
+import "./styles.css";
+
+export type MapBounds = [[number, number], [number, number]]; // [[lngMin, latMin], [lngMax, latMax]]
 
 interface MapProps {
   children?: ReactNode;
   style?: React.CSSProperties;
-  center?: LatLngExpression;
-  zoom?: number;
+  bounds?: MapBounds;
+  onMoveEnd?: (bounds: MapBounds) => void;
 }
 
-function Map({ children, style, center, zoom }: MapProps) {
+// Style vide : les fonds et surcouches sont ajoutés comme <Source> / <Layer>
+const EMPTY_STYLE: StyleSpecification = { version: 8, sources: {}, layers: [] };
+
+const TERRAIN_PITCH = 60;
+const TERRAIN_EXAGGERATION = 1.3;
+
+function Map({ children, style, bounds, onMoveEnd }: MapProps) {
+  const mapRef = useRef<MapRef>(null);
+  const layers = useMapLayers();
+  const base = BASE_LAYERS[layers.base];
+
+  // Bascule 2D / 3D : on incline la vue quand le relief est actif
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.easeTo({
+      pitch: layers.terrain ? TERRAIN_PITCH : 0,
+      bearing: layers.terrain ? map.getBearing() : 0,
+    });
+  }, [layers.terrain]);
+
+  const handleMoveEnd = (event: ViewStateChangeEvent) => {
+    if (!onMoveEnd) return;
+    const b = event.target.getBounds();
+    onMoveEnd([
+      [b.getWest(), b.getSouth()],
+      [b.getEast(), b.getNorth()],
+    ]);
+  };
+
   return (
-    <div style={{ height: "100%", width: "100%", ...style }}>
-      <MapContainer
-        center={center}
-        zoom={zoom}
-        scrollWheelZoom={false}
+    <div
+      className="ignMap"
+      style={{ position: "relative", height: "100%", width: "100%", ...style }}
+    >
+      <MapGL
+        ref={mapRef}
+        initialViewState={bounds ? { bounds } : { longitude: 6.43, latitude: 45.97, zoom: 13 }}
+        mapStyle={EMPTY_STYLE}
         style={{ height: "100%", width: "100%" }}
+        scrollZoom={false}
+        maxZoom={18}
+        maxPitch={75}
+        attributionControl={false}
+        terrain={
+          layers.terrain
+            ? { source: TERRAIN_SOURCE.id, exaggeration: TERRAIN_EXAGGERATION }
+            : undefined
+        }
+        onMoveEnd={handleMoveEnd}
       >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://data.geopf.fr/private/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.MAPS.SCAN25TOUR&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&apikey=ign_scan_ws&FORMAT=image/jpeg&style=normal"
+        {/* Surcouches, toujours montées (masquées si inactives) pour garder l'ordre des calques */}
+        {OVERLAY_IDS.map((id) => (
+          <Source
+            key={id}
+            id={`overlay-${id}`}
+            type="raster"
+            tiles={[OVERLAYS[id].url]}
+            tileSize={256}
+            maxzoom={OVERLAYS[id].maxNativeZoom}
+            attribution={OVERLAYS[id].attribution}
+          >
+            <Layer
+              id={`overlay-${id}`}
+              type="raster"
+              layout={{ visibility: layers.overlays.includes(id) ? "visible" : "none" }}
+              paint={{ "raster-opacity": layers.opacity[id] }}
+            />
+          </Source>
+        ))}
+
+        {/* Fond de carte, placé sous la première surcouche */}
+        <Source
+          key={layers.base}
+          id={`base-${layers.base}`}
+          type="raster"
+          tiles={[base.url]}
+          tileSize={256}
+          maxzoom={base.maxNativeZoom}
+          attribution={base.attribution}
+        >
+          <Layer id={`base-${layers.base}`} type="raster" beforeId={`overlay-${OVERLAY_IDS[0]}`} />
+        </Source>
+
+        <Source
+          id={TERRAIN_SOURCE.id}
+          type="raster-dem"
+          tiles={[TERRAIN_SOURCE.url]}
+          tileSize={256}
+          maxzoom={TERRAIN_SOURCE.maxNativeZoom}
+          encoding="terrarium"
+          attribution={TERRAIN_SOURCE.attribution}
         />
+
+        <NavigationControl position="top-left" visualizePitch />
+        <AttributionControl position="bottom-left" compact />
         {children}
-      </MapContainer>
+      </MapGL>
+
+      <LayerSwitcher layers={layers} />
     </div>
   );
 }
@@ -35,8 +136,8 @@ function Map({ children, style, center, zoom }: MapProps) {
 Map.defaultProps = {
   children: null,
   style: {},
-  center: [45.96911585510426, 6.430025782362676],
-  zoom: 13,
+  bounds: undefined,
+  onMoveEnd: undefined,
 };
 
 export default Map;

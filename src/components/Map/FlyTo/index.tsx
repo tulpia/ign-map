@@ -1,6 +1,6 @@
 // Utils
 import { useEffect } from "react";
-import { useMap } from "react-leaflet";
+import { useMap } from "react-map-gl/maplibre";
 
 // Types / Interfaces
 import { PlaceSuggestion } from "../../../api/geocoding/geocoding";
@@ -22,11 +22,15 @@ const getZoomForPlace = (place: PlaceSuggestion): number => {
 // Déplace la carte vers le lieu choisi. Le "moveend" de la carte met ensuite à jour
 // la bbox dans l'URL, ce qui recharge la liste des trails.
 function FlyTo({ target }: FlyToProps) {
-  const map = useMap();
+  const { current: map } = useMap();
 
   useEffect(() => {
-    if (target) {
-      map.flyTo([target.lat, target.lng], getZoomForPlace(target), { duration: 1 });
+    if (target && map) {
+      map.flyTo({
+        center: [target.lng, target.lat],
+        zoom: getZoomForPlace(target),
+        duration: 1000,
+      });
     }
   }, [map, target]);
 

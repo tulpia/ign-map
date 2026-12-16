@@ -1,6 +1,5 @@
 // Utils
 import { createFileRoute } from "@tanstack/react-router";
-import "leaflet/dist/leaflet.css";
 
 // Components
 import Explore from "../components/Explore";
