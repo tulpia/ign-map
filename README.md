@@ -3,9 +3,20 @@
 Une sorte de copie / re-création de Alltrails avec le SCAN 50 de IGN Rando.
 Le but final sera d'etre une alternative axée trail de Alltrails.
 
+**Pivot trail running (en préparation)** : trouver le parcours de sa sortie longue, planifier un fastpack, calculer ses gels, filtrer par technicité et trouver des courses. Vision et priorités dans le [pré-plan](docs/PRE-PLAN-trail-running.md).
+
 [Accéder au backend](https://github.com/tulpia/ign-map-backend)
 
 ## TODO
+
+### Pivot trail running (voir [pré-plan](docs/PRE-PLAN-trail-running.md))
+
+- [ ] Filtre de technicité (roulant → technique) à la place de la difficulté
+- [ ] Filtres de distance prédéfinis (< 20 km, 20-30, 30-45, 50 km, ultra, fastpack) + filtre D+
+- [ ] Km-effort, ratio D+/km et durée estimée
+- [ ] Trail marqué comme course + dates, recherche des courses
+- [ ] Calculateur de gels (cible g/h, catalogue Maurten / Naak / Overstims / SiS…)
+- [ ] Plans de fastpack sur plusieurs jours (étapes, refuges, bivouac)
 
 ### Profil
 
