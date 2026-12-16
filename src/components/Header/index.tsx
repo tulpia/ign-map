@@ -5,6 +5,7 @@ import { AppShell, Button, Group, Text } from "@mantine/core";
 // Components
 import Login from "./Login";
 import Register from "./Register";
+import ColorSchemeToggle from "./ColorSchemeToggle";
 
 function Header() {
   /**
@@ -21,6 +22,7 @@ function Header() {
         <Group>
           <Button onClick={() => setRegisterOpen(true)}>Register</Button>
           <Button onClick={() => setLoginOpen(true)}>Login</Button>
+          <ColorSchemeToggle />
         </Group>
       </Group>
 
