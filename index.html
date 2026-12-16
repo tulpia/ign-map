@@ -4,9 +4,18 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Applique le color scheme Mantine avant le rendu pour éviter un flash clair -->
+    <script>
+      try {
+        var stored = window.localStorage.getItem("mantine-color-scheme-value");
+        var scheme = stored === "light" || stored === "dark" || stored === "auto" ? stored : "auto";
+        var computed = scheme !== "auto" ? scheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-mantine-color-scheme", computed);
+      } catch (e) {}
+    </script>
     <title>Vite + React + TS</title>
-    <script type="module" crossorigin src="/assets/index-COZ7Xskc.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-B130u0UP.css">
+    <script type="module" crossorigin src="/assets/index-D4kc7k9Z.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-gAH_zstW.css">
   </head>
   <body>
     <div id="root"></div>
