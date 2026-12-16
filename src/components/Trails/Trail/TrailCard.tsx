@@ -1,5 +1,11 @@
 // Utils
-import { Badge, Card, Group, Image, Text } from "@mantine/core";
+import { Card, Group, Image, Text } from "@mantine/core";
+
+// Components
+import TrailBadges from "../TrailBadges";
+
+// Utils
+import { formatDuration } from "../../../utils/trail";
 
 // Interfaces
 import { Trail } from "../../../api/trails/trails";
@@ -36,12 +42,21 @@ function TrailCard({
         <Image src={trail.images[0]} height={160} alt="" />
       </Card.Section>
 
-      <Group justify="space-between" mt="md" mb="xs">
-        <Text fw={500}>{trail.title}</Text>
-        <Badge color="pink">On Sale</Badge>
+      <Text fw={500} mt="md">
+        {trail.title}
+      </Text>
+
+      <Group gap="xs" mt={4} mb="xs">
+        <Text size="sm">{trail.stats.distance} km</Text>
+        <Text size="sm">{trail.stats.denivele} m D+</Text>
+        <Text size="sm" c="dimmed">
+          {trail.stats.km_effort} km-effort · ~{formatDuration(trail.stats.estimated_time)}
+        </Text>
       </Group>
 
-      <Text size="sm" c="dimmed">
+      <TrailBadges trail={trail} />
+
+      <Text size="sm" c="dimmed" mt="xs">
         {description}
       </Text>
     </Card>

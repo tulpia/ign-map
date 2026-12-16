@@ -26,7 +26,12 @@ function Explore() {
     latMax,
     lngMin,
     lngMax,
-    difficulty,
+    technicity,
+    distance,
+    denivele,
+    race,
+    raceFrom,
+    raceTo,
     sort,
     setLatMin,
     setLatMax,
@@ -45,7 +50,12 @@ function Explore() {
         lng_max: lngMax,
       },
       {
-        difficulty,
+        technicity,
+        distance,
+        denivele,
+        race,
+        race_from: raceFrom,
+        race_to: raceTo,
       },
       sort
     )

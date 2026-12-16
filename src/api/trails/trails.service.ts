@@ -35,10 +35,16 @@ export const getTrails = async (
 
   if (filters) {
     Object.entries(filters).forEach(([key, value]) => {
-      if (value !== null && value !== undefined) {
-        // Add Spatie filter parameter (filter[key])
-        params[`filter[${key}]`] = value;
+      if (!value) {
+        return;
       }
+      if (Array.isArray(value)) {
+        if (value.length > 0) {
+          params[`filter[${key}]`] = value.join(",");
+        }
+        return;
+      }
+      params[`filter[${key}]`] = value === true ? "1" : String(value);
     });
   }
 

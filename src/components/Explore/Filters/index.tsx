@@ -1,5 +1,5 @@
 // Utils
-import { Flex } from "@mantine/core";
+import { Flex, MultiSelect, Switch, TextInput } from "@mantine/core";
 
 // Hooks
 import { useQueryMapState } from "../../../hooks/useQueryMapState";
@@ -9,7 +9,15 @@ import Filter from "./Filter";
 import PlaceSearch from "./PlaceSearch";
 
 // Enums
-import { TrailDifficulty, TrailMapSort } from "../../../api/trails/trails.enums";
+import {
+  TRAIL_DENIVELE_LABELS,
+  TRAIL_DISTANCE_LABELS,
+  TRAIL_TECHNICITY_LABELS,
+  TrailDeniveleBucket,
+  TrailDistanceBucket,
+  TrailMapSort,
+  TrailTechnicity,
+} from "../../../api/trails/trails.enums";
 
 // Types / Interfaces
 import { PlaceSuggestion } from "../../../api/geocoding/geocoding";
@@ -18,13 +26,32 @@ interface FiltersProps {
   onPlaceSelect: (place: PlaceSuggestion) => void;
 }
 
+const toOptions = <T extends string | number>(labels: Record<T, string>) =>
+  Object.entries<string>(labels).map(([value, label]) => ({ value, label }));
+
 function Filters({ onPlaceSelect }: FiltersProps) {
-  const { difficulty, sort, setDifficulty, setSort } = useQueryMapState();
+  const {
+    technicity,
+    distance,
+    denivele,
+    race,
+    raceFrom,
+    raceTo,
+    sort,
+    setTechnicity,
+    setDistance,
+    setDenivele,
+    setRace,
+    setRaceFrom,
+    setRaceTo,
+    setSort,
+  } = useQueryMapState();
 
   return (
     <Flex
       direction="row"
-      align="center"
+      align="flex-end"
+      wrap="wrap"
       p="md"
       gap="md"
       style={{
@@ -44,12 +71,72 @@ function Filters({ onPlaceSelect }: FiltersProps) {
         value={sort}
         setValue={setSort}
       />
-      <Filter
-        label="Difficulté"
-        data={Object.values(TrailDifficulty)}
-        value={difficulty}
-        setValue={setDifficulty}
+      <MultiSelect
+        label="Technicité"
+        placeholder={technicity?.length ? undefined : "Toutes"}
+        data={toOptions(TRAIL_TECHNICITY_LABELS)}
+        value={(technicity ?? []).map(String)}
+        onChange={(values) => {
+          setTechnicity(values.length ? values.map((v) => Number(v) as TrailTechnicity) : null);
+        }}
+        clearable
+        w={220}
       />
+      <MultiSelect
+        label="Distance"
+        placeholder={distance?.length ? undefined : "Toutes"}
+        data={toOptions(TRAIL_DISTANCE_LABELS)}
+        value={distance ?? []}
+        onChange={(values) => {
+          setDistance(values.length ? (values as TrailDistanceBucket[]) : null);
+        }}
+        clearable
+        w={220}
+      />
+      <MultiSelect
+        label="D+"
+        placeholder={denivele?.length ? undefined : "Tous"}
+        data={toOptions(TRAIL_DENIVELE_LABELS)}
+        value={denivele ?? []}
+        onChange={(values) => {
+          setDenivele(values.length ? (values as TrailDeniveleBucket[]) : null);
+        }}
+        clearable
+        w={200}
+      />
+      <Switch
+        label="Courses"
+        checked={!!race}
+        onChange={(e) => {
+          const { checked } = e.currentTarget;
+          setRace(checked || null);
+          if (!checked) {
+            setRaceFrom(null);
+            setRaceTo(null);
+          }
+        }}
+        mb={8}
+      />
+      {race && (
+        <>
+          <TextInput
+            type="date"
+            label="Du"
+            value={raceFrom ?? ""}
+            onChange={(e) => {
+              setRaceFrom(e.currentTarget.value || null);
+            }}
+          />
+          <TextInput
+            type="date"
+            label="Au"
+            value={raceTo ?? ""}
+            onChange={(e) => {
+              setRaceTo(e.currentTarget.value || null);
+            }}
+          />
+        </>
+      )}
     </Flex>
   );
 }
