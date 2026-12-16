@@ -17,11 +17,15 @@ function Header() {
   return (
     <AppShell.Header p="md">
       <Group justify="space-between">
-        <Text>IGN MAP</Text>
+        <Text fw={700} fz="lg">
+          IGN MAP
+        </Text>
 
         <Group>
           <Button onClick={() => setRegisterOpen(true)}>Register</Button>
-          <Button onClick={() => setLoginOpen(true)}>Login</Button>
+          <Button variant="default" onClick={() => setLoginOpen(true)}>
+            Login
+          </Button>
           <ColorSchemeToggle />
         </Group>
       </Group>

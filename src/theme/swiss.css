@@ -1,0 +1,82 @@
+/*
+ * Réglages globaux du thème suisse, en complément de src/theme/index.ts.
+ * Utilise les variables CSS de Mantine pour suivre le clair et le sombre.
+ */
+
+:root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Inter : a et l plus lisibles, chiffres tabulaires pour coordonnées et altitudes. */
+  font-feature-settings: "cv05", "cv08", "tnum";
+}
+
+/* Ferré à gauche, sans justification ni césure (lisibilité à l'écran). */
+body {
+  text-align: left;
+  hyphens: manual;
+}
+
+/* Les grands corps d'Inter se resserrent légèrement. */
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+h4,
+h5,
+h6 {
+  letter-spacing: -0.01em;
+}
+
+/* Longueur de ligne confortable pour les blocs de texte courant. */
+.swiss-measure {
+  max-width: 66ch;
+}
+
+::selection {
+  background: var(--mantine-primary-color-filled);
+  color: var(--mantine-color-white);
+}
+
+/* Contrôles Leaflet : angles droits, filets fins, couleurs du thème. */
+.leaflet-bar,
+.leaflet-touch .leaflet-bar {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:first-child,
+.leaflet-bar a:last-child {
+  border-radius: 0;
+  background: var(--mantine-color-body);
+  color: var(--mantine-color-text);
+  border-bottom-color: var(--mantine-color-default-border);
+  font-family: var(--mantine-font-family);
+  font-weight: 400;
+}
+
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+  background: var(--mantine-color-default-hover);
+  color: var(--mantine-color-text);
+}
+
+.leaflet-container {
+  font-family: var(--mantine-font-family);
+  background: var(--mantine-color-body);
+}
+
+.leaflet-container .leaflet-control-attribution {
+  background: var(--mantine-color-body);
+  color: var(--mantine-color-dimmed);
+  font-size: 0.6875rem;
+  padding: 0 0.25rem;
+}
+
+.leaflet-control-attribution a {
+  color: var(--mantine-color-text);
+}
