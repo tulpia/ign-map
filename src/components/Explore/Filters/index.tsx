@@ -20,8 +20,8 @@ function Filters() {
       p="md"
       gap="md"
       style={{
-        borderTop: "1px solid black",
-        borderBottom: "1px solid black",
+        borderTop: "1px solid var(--mantine-color-text)",
+        borderBottom: "1px solid var(--mantine-color-text)",
         borderLeft: "0",
         borderRight: 0,
       }}

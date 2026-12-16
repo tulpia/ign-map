@@ -13,6 +13,7 @@ import { AuthContext } from "../../providers/auth/AuthContext";
 import Login from "./Login";
 import Register from "./Register";
 import MenuAccount from "./Menu";
+import ColorSchemeToggle from "./ColorSchemeToggle";
 
 // Assets
 import Logo from "./logo.png";
@@ -27,35 +28,39 @@ function Header() {
     <AppShell.Header p="md">
       <Group justify="space-between" align="center">
         <Link style={{ height: 20 }} to="/">
-          <img style={{ height: "100%" }} src={Logo} alt="" />
+          <img className="appLogo" style={{ height: "100%" }} src={Logo} alt="" />
         </Link>
 
-        {!isUserLoading && (
-          <Group>
-            {isPending ? (
-              <Loader />
-            ) : user ? (
-              <MenuAccount mutation={mutate} />
-            ) : (
-              <>
-                <Button
-                  onClick={() => {
-                    setRegisterOpen(true);
-                  }}
-                >
-                  Register
-                </Button>
-                <Button
-                  onClick={() => {
-                    setLoginOpen(true);
-                  }}
-                >
-                  Login
-                </Button>
-              </>
-            )}
-          </Group>
-        )}
+        <Group>
+          {!isUserLoading && (
+            <Group>
+              {isPending ? (
+                <Loader />
+              ) : user ? (
+                <MenuAccount mutation={mutate} />
+              ) : (
+                <>
+                  <Button
+                    onClick={() => {
+                      setRegisterOpen(true);
+                    }}
+                  >
+                    Register
+                  </Button>
+                  <Button
+                    variant="default"
+                    onClick={() => {
+                      setLoginOpen(true);
+                    }}
+                  >
+                    Login
+                  </Button>
+                </>
+              )}
+            </Group>
+          )}
+          <ColorSchemeToggle />
+        </Group>
       </Group>
 
       <Login loginOpen={loginOpen} setLoginOpen={setLoginOpen} />

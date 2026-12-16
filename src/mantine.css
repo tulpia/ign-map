@@ -10,9 +10,9 @@
   transform: translateY(-50%);
   left: calc(var(--mantine-spacing-sm) + 2px);
   pointer-events: none;
-  font-weight: 500; /* Slightly bolder for black text */
+  font-weight: 500;
   font-size: var(--mantine-font-size-sm);
-  color: #000; /* Black label */
+  color: var(--mantine-color-text);
   transition: opacity 150ms ease, visibility 150ms ease;
 }
 
@@ -29,18 +29,18 @@
 }
 
 .selectInput {
-  color: #000; /* Black selected value */
-  border-color: #000; /* Black border */
+  color: var(--mantine-color-text);
+  border-color: var(--mantine-color-text);
 }
 
-/* Ensure border remains black on focus and hover */
+/* Filet de la couleur du texte, au survol et au focus aussi */
 .selectInput:focus,
 .selectInput:focus-within,
 .selectInput:hover {
-  border-color: #000 !important;
+  border-color: var(--mantine-color-text) !important;
 }
 
 /* Black dropdown icon */
 .selectRoot .mantine-Select-section[data-position="right"] {
-  color: #000;
+  color: var(--mantine-color-text);
 }

@@ -20,15 +20,16 @@ function TrailCard({
 
   return (
     <Card
-      shadow="sm"
       padding="lg"
-      radius="md"
       withBorder
       onMouseEnter={oneMouseEnter}
       onMouseLeave={onMouseOut}
       style={{
         cursor: "pointer",
-        backgroundColor: selectedTrail?.id === trail.id ? "lightgray" : "white",
+        backgroundColor:
+          selectedTrail?.id === trail.id
+            ? "var(--mantine-color-default-hover)"
+            : "var(--mantine-color-body)",
       }}
     >
       <Card.Section>

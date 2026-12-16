@@ -33,9 +33,9 @@
   font-size: var(--mantine-font-size-sm);
   color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-1));
   padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
-  border-radius: var(--mantine-radius-sm);
+  border-radius: 0;
   font-weight: 500;
-  background-color: white;
+  background-color: transparent;
   border: none;
   width: 100%;
   cursor: pointer;
@@ -55,11 +55,11 @@
   &[data-status="active"] {
     &,
     &:hover {
-      background-color: var(--mantine-color-blue-light);
-      color: var(--mantine-color-blue-light-color);
+      background-color: var(--mantine-primary-color-light);
+      color: var(--mantine-primary-color-light-color);
 
       .linkIcon {
-        color: var(--mantine-color-blue-light-color);
+        color: var(--mantine-primary-color-light-color);
       }
     }
   }

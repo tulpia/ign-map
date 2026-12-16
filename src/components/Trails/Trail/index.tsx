@@ -13,7 +13,7 @@ function Trail({ trail }: { trail: TrailInterface }) {
   return (
     <Link to="/trails/$postId" className={classes.link} params={{ postId: String(trail.id) }}>
       <Group gap="sm">
-        <Image src={trail.images[0]} h={100} w={100} radius={5} />
+        <Image src={trail.images[0]} h={100} w={100} radius={0} />
         <Stack justify="center" gap="xs">
           <Text fw={700}>{trail.title}</Text>
           <Group gap="sm">
