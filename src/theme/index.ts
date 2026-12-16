@@ -10,6 +10,7 @@
  * - noir, blanc, gris neutres et un seul accent rouge.
  * Les couleurs sont définies pour le clair et le sombre (color scheme Mantine).
  */
+// Utils
 import {
   ActionIcon,
   AppShell,
@@ -21,6 +22,7 @@ import {
   Modal,
   Paper,
   Popover,
+  Select,
   Skeleton,
   Tooltip,
 } from "@mantine/core";
@@ -172,6 +174,14 @@ const theme = createTheme({
     Popover: Popover.extend({ defaultProps: { radius: 0, shadow: "none" } }),
     Tooltip: Tooltip.extend({ defaultProps: { radius: 0 } }),
     Skeleton: Skeleton.extend({ defaultProps: { radius: 0 } }),
+    // Label flottant des filtres (styles dans src/mantine.css).
+    Select: Select.extend({
+      classNames: (_theme, props) => ({
+        root: `selectRoot ${props.value ? "is-filled" : ""}`,
+        label: "selectLabel",
+        input: "selectInput",
+      }),
+    }),
   },
 });
 

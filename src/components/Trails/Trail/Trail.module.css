@@ -1,0 +1,14 @@
+.trailIcon {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.trailIcon svg {
+  display: flex;
+}
+
+.link {
+  text-decoration: none;
+  color: inherit;
+}
