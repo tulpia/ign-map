@@ -6,6 +6,7 @@ import { Flex, Stack } from "@mantine/core";
 // Components
 import Map from "../Map";
 import Marker from "../Map/Marker";
+import FlyTo from "../Map/FlyTo";
 import Sidebar from "./Sidebar";
 import Filters from "./Filters";
 
@@ -14,6 +15,7 @@ import { useQueryMapState } from "../../hooks/useQueryMapState";
 
 // Interfaces
 import { Trail } from "../../api/trails/trails";
+import { PlaceSuggestion } from "../../api/geocoding/geocoding";
 
 // Queries
 import { trailsQuery } from "../../api/trails/trails.api";
@@ -32,6 +34,7 @@ function Explore() {
     setLngMax,
   } = useQueryMapState();
   const [selectedTrail, setSelectedTrail] = useState<Trail | null>(null);
+  const [selectedPlace, setSelectedPlace] = useState<PlaceSuggestion | null>(null);
 
   const { data: trails, isLoading } = useQuery(
     trailsQuery(
@@ -50,7 +53,7 @@ function Explore() {
 
   return (
     <Stack h="100%" mah="100%" justify="flex-start" gap={0}>
-      <Filters />
+      <Filters onPlaceSelect={setSelectedPlace} />
 
       <Flex flex={1} mih={0}>
         <Sidebar
@@ -73,6 +76,7 @@ function Explore() {
               setLngMax(east);
             }}
           >
+            <FlyTo target={selectedPlace} />
             {trails &&
               trails.map((trail) => (
                 <Marker
