@@ -1,14 +1,13 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import theme from "./theme";
 import "leaflet/dist/leaflet.css";
 import "@mantine/core/styles.css";
-import { createTheme, MantineProvider } from "@mantine/core";
+import "@fontsource-variable/inter";
+import "./theme/swiss.css";
+import { MantineProvider } from "@mantine/core";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
-const theme = createTheme({
-  /** Put your mantine theme override here */
-});
 
 const queryClient = new QueryClient();
 
