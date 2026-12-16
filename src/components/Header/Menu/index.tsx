@@ -6,7 +6,7 @@ import { Link } from "@tanstack/react-router";
 
 function MenuAccount({ mutation }: { mutation: UseMutateFunction }) {
   return (
-    <Menu shadow="md" width={200}>
+    <Menu width={200}>
       <Menu.Target>
         <IconMenu2 style={{ cursor: "pointer" }} size="1.5rem" />
       </Menu.Target>
@@ -18,7 +18,7 @@ function MenuAccount({ mutation }: { mutation: UseMutateFunction }) {
         >
           <Link
             to="/account"
-            style={{ textDecoration: "none", color: "black" }}
+            style={{ textDecoration: "none", color: "inherit" }}
           >
             Voir mon compte
           </Link>

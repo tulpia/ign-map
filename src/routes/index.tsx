@@ -1,8 +1,14 @@
+// Utils
 import { createFileRoute } from "@tanstack/react-router";
+import "leaflet/dist/leaflet.css";
 
 // Components
-import Map from "../components/Map";
+import Explore from "../components/Explore";
+
+function MapComponent() {
+  return <Explore />;
+}
 
 export const Route = createFileRoute("/")({
-  component: Map,
+  component: MapComponent,
 });

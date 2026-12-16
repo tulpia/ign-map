@@ -19,10 +19,10 @@ export interface Trail {
   trace: string;
   images: Array<string>;
   stats: TrailStats;
-  avis: Avis;
+  avisSummary: Avis;
   avis_note: number | null;
-  created_at: number;
-  updated_at: number;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface TrailCreate {
@@ -32,4 +32,15 @@ export interface TrailCreate {
   difficulty: TrailDifficulty;
   trace: File;
   images: File[];
+}
+
+export interface TrailMapBbox {
+  lat_min: number;
+  lng_min: number;
+  lat_max: number;
+  lng_max: number;
+}
+
+export interface TrailMapFilters {
+  difficulty?: TrailDifficulty | null;
 }

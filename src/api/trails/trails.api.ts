@@ -1,5 +1,5 @@
 // Utils
-import { QueryClient, useMutation, UseMutationResult, useQueryClient } from "@tanstack/react-query";
+import { useMutation, UseMutationResult, useQueryClient } from "@tanstack/react-query";
 
 // Requests
 import {
@@ -12,11 +12,14 @@ import {
 } from "./trails.service";
 
 // Interfaces
-import { Trail } from "./trails";
+import { Trail, TrailMapBbox, TrailMapFilters } from "./trails";
+
+// Enums
+import { TrailMapSort } from "./trails.enums";
 
 // CREATE
 export const useTrailCreate = (): UseMutationResult<Trail, Error, FormData> => {
-  const queryClient: QueryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (data: FormData) => createTrail(data),
@@ -31,7 +34,7 @@ export const useTrailUpdate = (): UseMutationResult<
   Error,
   { id: number; data: FormData }
 > => {
-  const queryClient: QueryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ id, data }: { id: number; data: FormData }) => updateTrail(id, data),
@@ -52,9 +55,13 @@ export const userTrailsQuery = () => ({
   retry: false,
 });
 
-export const trailsQuery = () => ({
-  queryKey: ["trails"] as const,
-  queryFn: getTrails,
+export const trailsQuery = (
+  bbox: TrailMapBbox,
+  filters?: TrailMapFilters,
+  sort?: TrailMapSort | null
+) => ({
+  queryKey: ["trails", bbox, filters, sort] as const,
+  queryFn: () => getTrails(bbox, filters, sort),
   retry: false,
 });
 
@@ -66,18 +73,16 @@ export const trailQuery = (id: string | number) => ({
 
 // DELETE
 export const useTrailDelete = (): UseMutationResult<void, Error, number> => {
-  const queryClient: QueryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (id: number) => deleteTrail(id),
     onSuccess: () => {
       // Invalidate all trail-related queries
-      // eslint-disable-next-line no-void
-      void queryClient.invalidateQueries({
+      queryClient.invalidateQueries({
         queryKey: ["trails"],
       });
-      // eslint-disable-next-line no-void
-      void queryClient.invalidateQueries({
+      queryClient.invalidateQueries({
         queryKey: ["user.trails"],
       });
     },
