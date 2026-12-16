@@ -26,7 +26,7 @@ Le but final sera d'etre une alternative axée trail de Alltrails.
 - [x] Ajout de nuqs pour mettre le state de la bbox, des filtres et de la pagination dans l'URL
 - [ ] Pagination
 - [x] Filtrage par distance / difficulté / temps de complétion
-- [ ] Recherche avec Autocomplete IGN
+- [x] Recherche avec Autocomplete IGN
 - [ ] Layer des Maps (Scan50 / IGN standard / Mapbox ?) avec changement du tileLayer
 - [ ] Pointage par defaut de la map sur le pays de l'user
 - [ ] Mise en place des bonnes donnees dans la Card
