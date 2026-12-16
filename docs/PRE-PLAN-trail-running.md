@@ -42,7 +42,7 @@ La difficulté actuelle (`easy / moderate / hard / expert`) mélange l'effort et
 | 3 | **Technique** | Pierriers, marches, descentes cassantes, on alterne marche et course |
 | 4 | **Très technique** | Petite escalade facile, passages aériens, mains parfois nécessaires |
 
-Le niveau 4 est utile pour prévenir (crêtes, arêtes) même si Alec citait « roulant à technique » : à valider.
+Le niveau 4 sert à prévenir (crêtes, arêtes). **Validé par Alec le 16/12/2026.**
 
 ### 2.3 Filtres de distance prédéfinis
 
@@ -51,10 +51,10 @@ Catégories « classiques » du trail :
 | Filtre | Plage | Commentaire |
 | --- | --- | --- |
 | **Court** | < 20 km | séances, trails découverte |
-| **20-30 km** | 20 à 30 km | *ajout* : sans lui il y a un trou entre « < 20 » et « 30-40 » |
+| **20-30 km** | 20 à 30 km | *ajout validé* : sans lui il y a un trou entre « < 20 » et « 30-40 » |
 | **Marathon trail** | 30 à 45 km | la sortie longue typique |
 | **50 km** | 45 à 60 km | |
-| **Ultra** | > 60 km | *ajout* : 80 km, 100 km, 100 miles |
+| **Ultra** | > 60 km | *ajout validé* : 80 km, 100 km, 100 miles |
 | **Fastpack** | plusieurs jours | ce n'est pas une distance mais un type : c'est un flag (§2.4) |
 
 À combiner avec un filtre **D+** (ex. < 500, 500-1 500, 1 500-3 000, > 3 000 m) : 30 km avec 300 m ou avec 2 500 m, ce n'est pas la même sortie.
@@ -68,7 +68,7 @@ Un fastpack = un itinéraire découpé en **étapes** avec des nuits entre elles
 - où **se ravitailler** (eau, épicerie, refuge qui vend à manger) ;
 - le poids du sac et une check-list matériel (plus tard).
 
-Proposition minimaliste côté back : un booléen `is_fastpack` et un champ JSON `stages` sur le trail (liste de `{ end_km, name, sleep_type }`). Les stats de chaque étape se recalculent depuis le GPX. Si ça grossit (réservations, photos par étape), on passera à une vraie table plus tard.
+Choix validé (16/12/2026), minimaliste côté back : un booléen `is_fastpack` et un champ JSON `stages` sur le trail (liste de `{ end_km, name, sleep_type }`). Les stats de chaque étape se recalculent depuis le GPX. Si ça grossit (réservations, photos par étape), on passera à une vraie table plus tard.
 
 ### 2.5 Planification de l'apport en glucides (gels)
 
