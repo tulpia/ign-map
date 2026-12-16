@@ -60,3 +60,12 @@ Imports must be organized into dedicated sections with comments:
 - **Type Checking**: Always run `npm run build` or `tsc` to verify changes.
 - **Linting**: Ensure `npm run lint` passes before concluding.
 - **New Features**: When adding a new domain, create the corresponding `src/api/` folder first, then implement components and routes.
+
+## Git Flow
+
+The repository follows the git flow model:
+- `master`: production. Every push deploys GitHub Pages. Only receives merges from `release/*` and `hotfix/*`.
+- `develop`: integration branch. All new work starts from here.
+- `feature/<name>`: branch off `develop`, PR back into `develop`.
+- `release/<version>`: branch off `develop`, merged into `master` and back into `develop`.
+- `hotfix/<name>`: branch off `master`, merged into `master` and back into `develop`.
