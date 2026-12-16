@@ -1,52 +1,64 @@
 // Utils
-import L from "leaflet";
-import { Marker as LeafletMarker, MarkerProps } from "react-leaflet";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
+import { Marker as MapLibreMarker, Popup } from "react-map-gl/maplibre";
 
-// Icon definitions
-const markerIcon = L.icon({
-  iconUrl: "/images/marker.png",
-  iconSize: [24, 24],
-  iconAnchor: [12, 12],
-});
-
-const markerActiveIcon = L.icon({
-  iconUrl: "/images/marker-active.png",
-  iconSize: [24, 24],
-  iconAnchor: [12, 12],
-});
-
-interface CustomMarkerProps extends Omit<MarkerProps, "icon"> {
+interface CustomMarkerProps {
+  position: [number, number]; // [lat, lng]
   active?: boolean;
-  children?: ReactNode;
+  children?: ReactNode; // Contenu de la popup, ouverte au clic
   onMouseOver?: () => void;
   onMouseOut?: () => void;
   onClick?: () => void;
 }
 
 function Marker({
+  position,
   active,
   children,
   onMouseOver,
   onMouseOut,
   onClick,
-  eventHandlers,
-  ...props
 }: CustomMarkerProps) {
-  const icon = active ? markerActiveIcon : markerIcon;
-
-  const combinedEventHandlers = {
-    ...eventHandlers,
-    ...(onMouseOver && { mouseover: onMouseOver }),
-    ...(onMouseOut && { mouseout: onMouseOut }),
-    ...(onClick && { click: onClick }),
-  };
+  const [latitude, longitude] = position;
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   return (
-    // eslint-disable-next-line react/jsx-props-no-spreading
-    <LeafletMarker {...props} icon={icon} eventHandlers={combinedEventHandlers}>
-      {children}
-    </LeafletMarker>
+    <>
+      <MapLibreMarker
+        latitude={latitude}
+        longitude={longitude}
+        anchor="center"
+        onClick={(event) => {
+          event.originalEvent.stopPropagation();
+          if (children) setIsPopupOpen(true);
+          onClick?.();
+        }}
+      >
+        <img
+          src={active ? "/images/marker-active.png" : "/images/marker.png"}
+          alt=""
+          width={24}
+          height={24}
+          style={{ display: "block", cursor: "pointer" }}
+          onMouseEnter={onMouseOver}
+          onMouseLeave={onMouseOut}
+        />
+      </MapLibreMarker>
+
+      {isPopupOpen && children && (
+        <Popup
+          latitude={latitude}
+          longitude={longitude}
+          offset={14}
+          closeOnClick
+          onClose={() => {
+            setIsPopupOpen(false);
+          }}
+        >
+          {children}
+        </Popup>
+      )}
+    </>
   );
 }
 

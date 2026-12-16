@@ -8,7 +8,7 @@ import { NuqsAdapter } from "nuqs/adapters/react";
 import router from "./utils/router";
 
 // Assets
-import "leaflet/dist/leaflet.css";
+import "maplibre-gl/dist/maplibre-gl.css";
 import "@mantine/core/styles.css";
 import "@fontsource-variable/inter";
 import "./theme/swiss.css";

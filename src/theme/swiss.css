@@ -40,47 +40,6 @@ h6 {
   color: var(--mantine-color-white);
 }
 
-/* Contrôles Leaflet : angles droits, filets fins, couleurs du thème. */
-.leaflet-bar,
-.leaflet-touch .leaflet-bar {
-  border: 1px solid var(--mantine-color-default-border);
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.leaflet-bar a,
-.leaflet-bar a:first-child,
-.leaflet-bar a:last-child {
-  border-radius: 0;
-  background: var(--mantine-color-body);
-  color: var(--mantine-color-text);
-  border-bottom-color: var(--mantine-color-default-border);
-  font-family: var(--mantine-font-family);
-  font-weight: 400;
-}
-
-.leaflet-bar a:hover,
-.leaflet-bar a:focus {
-  background: var(--mantine-color-default-hover);
-  color: var(--mantine-color-text);
-}
-
-.leaflet-container {
-  font-family: var(--mantine-font-family);
-  background: var(--mantine-color-body);
-}
-
-.leaflet-container .leaflet-control-attribution {
-  background: var(--mantine-color-body);
-  color: var(--mantine-color-dimmed);
-  font-size: 0.6875rem;
-  padding: 0 0.25rem;
-}
-
-.leaflet-control-attribution a {
-  color: var(--mantine-color-text);
-}
-
 /* Logo noir sur fond sombre : on inverse les valeurs sans changer la teinte du rouge. */
 [data-mantine-color-scheme="dark"] .appLogo {
   filter: invert(1) hue-rotate(180deg);

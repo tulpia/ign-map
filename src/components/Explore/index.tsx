@@ -1,9 +1,7 @@
 // Utils
-import { useEffect, useState } from "react";
-import { useMap, Popup } from "react-leaflet";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Flex, Stack } from "@mantine/core";
-import "leaflet/dist/leaflet.css";
 
 // Components
 import Map from "../Map";
@@ -19,57 +17,6 @@ import { Trail } from "../../api/trails/trails";
 
 // Queries
 import { trailsQuery } from "../../api/trails/trails.api";
-
-function MapMoveHandler({
-  latMin,
-  latMax,
-  lngMin,
-  lngMax,
-  setLatMin,
-  setLatMax,
-  setLngMin,
-  setLngMax,
-}: {
-  latMin: number | null;
-  latMax: number | null;
-  lngMin: number | null;
-  lngMax: number | null;
-  setLatMin: (lat: number | null) => void;
-  setLatMax: (lat: number | null) => void;
-  setLngMin: (lng: number | null) => void;
-  setLngMax: (lng: number | null) => void;
-}) {
-  const map = useMap();
-
-  useEffect(() => {
-    // Initialize map view from URL bounds on mount
-    if (latMin !== null && latMax !== null && lngMin !== null && lngMax !== null) {
-      map.fitBounds([
-        [latMin, lngMin],
-        [latMax, lngMax],
-      ]);
-    }
-  }, []); // Run once on mount
-
-  useEffect(() => {
-    const handleMoveEnd = () => {
-      const bounds = map.getBounds();
-
-      setLatMin(bounds.getSouthWest().lat);
-      setLatMax(bounds.getNorthEast().lat);
-      setLngMin(bounds.getSouthWest().lng);
-      setLngMax(bounds.getNorthEast().lng);
-    };
-
-    map.on("moveend", handleMoveEnd);
-
-    return () => {
-      map.off("moveend", handleMoveEnd);
-    };
-  }, [map, setLatMin, setLatMax, setLngMin, setLngMax]);
-
-  return null;
-}
 
 function Explore() {
   const {
@@ -113,17 +60,19 @@ function Explore() {
           setSelectedTrail={setSelectedTrail}
         />
         <Flex direction="column" flex="1" h="100%">
-          <Map style={{ flexGrow: 1, minHeight: 0 }}>
-            <MapMoveHandler
-              latMin={latMin}
-              latMax={latMax}
-              lngMin={lngMin}
-              lngMax={lngMax}
-              setLatMin={setLatMin}
-              setLatMax={setLatMax}
-              setLngMin={setLngMin}
-              setLngMax={setLngMax}
-            />
+          <Map
+            style={{ flexGrow: 1, minHeight: 0 }}
+            bounds={[
+              [lngMin, latMin],
+              [lngMax, latMax],
+            ]}
+            onMoveEnd={([[west, south], [east, north]]) => {
+              setLatMin(south);
+              setLatMax(north);
+              setLngMin(west);
+              setLngMax(east);
+            }}
+          >
             {trails &&
               trails.map((trail) => (
                 <Marker
@@ -137,7 +86,7 @@ function Explore() {
                     setSelectedTrail(null);
                   }}
                 >
-                  <Popup>{trail.title}</Popup>
+                  {trail.title}
                 </Marker>
               ))}
           </Map>
