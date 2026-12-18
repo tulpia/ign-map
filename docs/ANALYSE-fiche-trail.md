@@ -93,7 +93,7 @@ Les questions dans l'ordre où il se les pose, avec ce que la fiche prévue y r�
 
 1. **Les conditions arrivent trop tard.** La météo (§9) et les avis (§10) sont en bas, alors que « praticable maintenant ? » est la 2ᵉ question. AllTrails met ses conditions en haut. → Un **bandeau conditions** compact sous les stats, la météo 7 jours et les avis restant en bas.
 2. **Chaque bloc de préparation calcule dans son coin.** `GelCalculator` a son propre champ durée, la météo n'est reliée à rien, et l'heure de départ n'existe pas. → Un seul bloc **« Préparer ma sortie »** : allure et heure de départ en entrée ; heure d'arrivée, frontale, glucides, eau et sodium en sortie. Changer l'allure met tout à jour. C'est l'équivalent du « à ton allure » de Strava, sans compte Strava.
-3. **Le temps estimé est générique** (9 min par km-effort pour tout le monde), donc faux pour la plupart des coureurs. → Allure réglable sur la fiche (gardée en `localStorage`, plus tard dans le profil), avec trois préréglages : rapide 7, moyen 9, randonnée 12 min/km-effort.
+3. **Le temps estimé est générique** (9 min par km-effort pour tout le monde), donc faux pour la plupart des coureurs. → Allure réglable sur la fiche (enregistrée sur le profil utilisateur, réglable pour la visite si on n'est pas connecté), avec trois préréglages : rapide 7, moyen 9, randonnée 12 min/km-effort.
 4. **La boucle n'est pas affichée**, alors que c'est l'option n° 1 de la recherche « ma sortie longue » du pré-plan (on revient à la voiture). Il manque aussi D- et altitude max.
 5. **Pas de points sur le tracé.** La légende prévoit « ravitos (si course) », mais un trail normal n'a ni eau, ni passage délicat, ni échappatoire. Visorando montre que les points numérotés sont ce qui rend une fiche utilisable sur le terrain.
 6. **Les avis ne disent pas l'état du sentier.** Une note et un texte ne disent ni quand ni quoi. → Ajouter la **date de sortie** et des **tags de conditions** (sec, boue, neige, glace, végétation, balisage à revoir, fontaine à sec). Afficher « Dernier retour terrain : il y a 3 jours, neige au col » dans le bandeau conditions.
@@ -136,13 +136,13 @@ En gras, ce qui change par rapport au §1 du plan.
 | Montées principales | front 4 | Détection côté front sur le GeoJSON (montée continue > 100 m de D+), liste avec longueur et pente moyenne. |
 | `cooperativeGestures`, barre d'actions collante | front 3 et 4 | Options MapLibre et Mantine `Affix`. |
 | Lien « Aller au départ » | front 3 | Lien `geo:` (mobile) ou vers une carte avec les coordonnées de départ. |
-| Mes marges (courses) | front 4 ou 5 | Tableau à partir de `race.cutoffs` et du temps estimé à mon allure. |
+| Mes marges (courses) | front 8 | Tableau à partir de `race.cutoffs` et du temps estimé à mon allure. |
 
 ### B. Nouvelles PR (coût moyen)
 
 | # | Dépôt | Quoi |
 | --- | --- | --- |
-| 8 | front | **Préparer ma sortie** : allure (`localStorage`) et heure de départ, arrivée, frontale (coucher du soleil), `GelCalculator` branché sur la même durée, eau et sodium calculés. Remplace le champ durée isolé du calculateur. |
+| 8 | back + front | **Préparer ma sortie** : allure (colonne sur le profil utilisateur ; 9 par défaut et réglable pour la visite si non connecté) et heure de départ, arrivée, frontale (coucher du soleil), `GelCalculator` branché sur la même durée, eau et sodium calculés. Remplace le champ durée isolé du calculateur. |
 | 9 | back + front | **Points du tracé** : JSON `waypoints` sur `trails` (`{ km, name, type }`, type ∈ eau, ravito, refuge, échappatoire, passage délicat, point de vue, parking), saisis dans le formulaire, affichés sur la carte, le profil, la légende et en points de passage numérotés, exportés dans le GPX (`<wpt>`). Les ravitos de course restent dans `race_aid_stations`. |
 | 10 | back + front | **Retours terrain** : `done_at` (date) et `conditions` (tags) sur `avis`, saisis dans la modale, affichés dans la liste et le bandeau conditions. |
 | 11 | front (+ back) | **Fastpack par étape** : stats par étape depuis le GeoJSON, sélecteur d'étape, plan glucides par jour, `GET /trails/{id}/gpx?stage=n`. |
@@ -156,13 +156,15 @@ En gras, ce qui change par rapport au §1 du plan.
 - Sous-notes d'avis façon Visorando (fiabilité, balisage).
 - Allure apprise des sorties du coureur.
 
-## 6. Questions pour Alec
+## 6. Décisions d'Alec (18/12/2026)
 
-1. Adopter la structure du §4, en particulier le **bandeau conditions en haut** et le bloc unique **« Préparer ma sortie »** ?
-2. Points du tracé (§5 B9) : un JSON `waypoints` saisi par l'auteur maintenant, en attendant les points d'eau OSM ?
-3. Retours terrain (§5 B10) : date de sortie et tags de conditions sur les avis ?
-4. Allure : `localStorage` en V1, puis profil utilisateur (avec la cible g/h prévue en V2) ?
-5. Ordre : intégrer les points A dans les PR existantes, puis 8 → 9 → 10 → 11 → 12 ?
+1. **Structure** : la structure du §4 est adoptée, avec le bandeau conditions juste après les stats et un seul bloc « Préparer ma sortie ».
+2. **Points du tracé** : oui, un JSON `waypoints` saisi par l'auteur, affiché sur la carte et le profil, et exporté dans le GPX (`<wpt>`). Les points d'eau OSM restent pour plus tard.
+3. **Retours terrain** : oui, une date de sortie (`done_at`) et des tags de conditions sur les avis, résumés dans le bandeau conditions.
+4. **Allure** : sur le **profil utilisateur dès maintenant** (colonne back), pas en `localStorage`. Non connecté : 9 min par km-effort par défaut, réglable sur la page pour la visite, avec une invitation à se connecter pour l'enregistrer.
+5. **Ordre** : les points A dans les PR 1 à 7, puis 8 → 9 → 10 → 11 → 12.
+
+Tout est reporté dans [PLAN-fiche-trail.md](./PLAN-fiche-trail.md) (§1 à §7), qui fait foi.
 
 ## Sources
 
