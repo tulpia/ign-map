@@ -49,7 +49,7 @@
 ## Reste à faire
 
 - **Formulaire** : saisie des barrières horaires et des ravitos des courses (l'API les gère déjà).
-- **Fiche trail** : plan de structure en cours dans un fil séparé (croquis d'Alec : carte et profil altimétrique, photos et album, météo sur 7 jours, avis avec répartition et tri, favori, partage). Il faudra un endpoint pour le tracé (GeoJSON avec l'altitude) : aujourd'hui la ressource ne renvoie que le chemin du GPX.
+- **Fiche trail** : plan validé le 18/12/2026 dans [PLAN-fiche-trail.md](./PLAN-fiche-trail.md) (carte et profil altimétrique, photos et album, météo, avis, favori via les listes, partage, endpoint GeoJSON, lieu stocké à la création).
 - **V2 du pré-plan** :
   - recherche « ma sortie longue » par durée ou km-effort, en boucle uniquement ;
   - points d'eau OSM, eau et sodium dans le calcul ;

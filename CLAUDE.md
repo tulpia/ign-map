@@ -4,6 +4,8 @@ Code conventions, architecture and workflow are described in [GEMINI.MD](./GEMIN
 
 Trail running pivot (decisions, open PRs, API contract, pitfalls, what's left): read [docs/CONTEXTE-trail-running.md](./docs/CONTEXTE-trail-running.md) before working on trails, filters, races, fastpack or gels.
 
+Trail detail page (`/trails/$postId`): follow [docs/PLAN-fiche-trail.md](./docs/PLAN-fiche-trail.md), the plan validated by Alec (structure, components, API changes, PR breakdown).
+
 ## Git Flow
 
 This repository follows the git flow model:
