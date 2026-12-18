@@ -6,6 +6,7 @@ import GelCalculator from "../GelCalculator";
 import GoToStartLink from "./GoToStartLink";
 import SectionNav, { SectionLink } from "./SectionNav";
 import TrailDescription from "./TrailDescription";
+import TrailMap from "./TrailMap";
 import TrailPhotos from "./TrailPhotos";
 import TrailRace from "./TrailRace";
 import TrailSection from "./TrailSection";
@@ -17,13 +18,14 @@ import TrailTitle from "./TrailTitle";
 import { Trail } from "../../../api/trails/trails";
 
 // Fiche d'un trail, dans l'ordre de docs/PLAN-fiche-trail.md §1.
-// Blocs à venir : carte + profil (PR 4), bandeau conditions et météo (PR 6),
+// Blocs à venir : bandeau conditions et météo (PR 6),
 // avis (PR 5), « Préparer ma sortie » (PR 8, remplace le plan glucides seul).
 function TrailDetail({ trail }: { trail: Trail }) {
   const { stats } = trail;
   const hasStages = trail.is_fastpack && trail.stages && trail.stages.length > 0;
 
   const sections: SectionLink[] = [
+    { id: "carte", label: "Carte" },
     { id: "stats", label: "Stats" },
     ...(trail.is_race && trail.race ? [{ id: "course", label: "Course" }] : []),
     ...(hasStages ? [{ id: "etapes", label: "Étapes" }] : []),
@@ -37,6 +39,10 @@ function TrailDetail({ trail }: { trail: Trail }) {
     <Stack p="md" maw={1100} w="100%" miw={0} mx="auto" gap="xl">
       <TrailTitle trail={trail} />
       <SectionNav sections={sections} />
+
+      <TrailSection id="carte">
+        <TrailMap trail={trail} />
+      </TrailSection>
 
       <TrailSection id="stats">
         <TrailStatsBar stats={stats} />

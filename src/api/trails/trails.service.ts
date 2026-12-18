@@ -3,7 +3,7 @@ import { AxiosResponse } from "axios";
 import { axios } from "../axios";
 
 // Interfaces
-import { Trail, TrailMapBbox, TrailMapFilters } from "./trails";
+import { Trail, TrailGeojson, TrailMapBbox, TrailMapFilters } from "./trails";
 import { TrailMapSort } from "./trails.enums";
 
 // CREATE
@@ -57,6 +57,9 @@ export const getTrails = async (
 
 export const getTrail = async (id: number): Promise<Trail> =>
   axios.get<Trail>(`/trails/${String(id)}`).then((res: AxiosResponse<Trail>) => res.data);
+
+export const getTrailGeojson = async (id: number): Promise<TrailGeojson> =>
+  axios.get<TrailGeojson>(`/trails/${String(id)}/geojson`).then((res) => res.data);
 
 // UPDATE
 export const updateTrail = async (id: number, data: FormData): Promise<Trail> => {

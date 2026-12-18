@@ -30,6 +30,8 @@ import classes from "./LayerSwitcher.module.css";
 
 interface LayerSwitcherProps {
   layers: MapLayersState;
+  // Décalage vers le haut, en px (ex. au-dessus du profil altimétrique de la fiche)
+  bottomOffset?: number;
 }
 
 interface ThumbnailProps {
@@ -54,12 +56,17 @@ function Thumbnail({ id, active, onClick }: ThumbnailProps) {
 }
 
 // Sélecteur flottant (bas-droite) : fonds de carte, surcouches et relief 3D
-function LayerSwitcher({ layers }: LayerSwitcherProps) {
+function LayerSwitcher({ layers, bottomOffset = 0 }: LayerSwitcherProps) {
   const [opened, setOpened] = useState(false);
   const reliefLabel = layers.terrain ? "Repasser en 2D" : "Afficher le relief en 3D";
 
   return (
-    <Stack className={classes.root} gap={8} align="flex-end">
+    <Stack
+      className={classes.root}
+      gap={8}
+      align="flex-end"
+      style={bottomOffset ? { bottom: 24 + bottomOffset } : undefined}
+    >
       <Tooltip label={reliefLabel} position="left">
         <UnstyledButton
           className={classes.reliefButton}
@@ -160,5 +167,9 @@ function LayerSwitcher({ layers }: LayerSwitcherProps) {
     </Stack>
   );
 }
+
+LayerSwitcher.defaultProps = {
+  bottomOffset: 0,
+};
 
 export default LayerSwitcher;
