@@ -2,7 +2,7 @@
 
 > À lire avant de reprendre le travail sur le pivot trail running (humain ou agent).
 > Vision et priorités : [PRE-PLAN-trail-running.md](./PRE-PLAN-trail-running.md). Ce fichier liste les **décisions prises**, **l'état** et les **pièges**.
-> Dernière mise à jour : 18/12/2026, après le merge des 4 PR de la V1.
+> Dernière mise à jour : 18/12/2026, après le merge des 4 PR de la V1 puis la réconciliation avec le refacto du back.
 
 ## Décisions validées par Alec
 
@@ -27,20 +27,31 @@ Les 4 PR ont été mergées dans `develop` le 18/12/2026, sans release vers `mas
 
 ### Contrat d'API (back #1)
 
-- `GET /trails` (routes dans `routes/web.php`, **sans préfixe `/api`**) accepte :
+- `GET /api/trails` (routes dans `routes/api.php`, sous le préfixe `/api` depuis la réconciliation avec le refacto) accepte :
   - la bbox `lat_min`, `lat_max`, `lng_min`, `lng_max` ;
   - les filtres `filter[technicity]=1,3`, `filter[distance]=lt20,20_30,30_45,45_60,gt60,fastpack`, `filter[denivele]=lt500,500_1500,1500_3000,gt3000`, `filter[fastpack]=1`, `filter[race]=1`, `filter[race_from]` et `filter[race_to]` (Y-m-d) ;
-  - le tri `sort` (`-` pour décroissant, `km_effort` possible) et `per_page`.
+  - `filter[title]` (recherche partielle) ;
+  - le tri `sort` (`-` pour décroissant, `km_effort` possible, `-created_at` par défaut) et `per_page` (1 à 100).
+  - Un filtre ou un tri inconnu renvoie une 400 (spatie/laravel-query-builder), une bbox incomplète une 422.
 - Ressource : `stats.technicity`, `stats.km_effort`, `stats.denivele_per_km`, `stats.estimated_time` (en minutes), `is_race` et `race` (dates, url, barrières, ravitos), `is_fastpack` et `stages`.
 - Les booléens envoyés en multipart valent `"1"` ou `"0"`. Les dates de course partent du front en ISO UTC.
-- Le code des filtres est dans `app/Queries/TrailIndexQuery.php`, les règles de validation dans `app/Http/Requests/Trail/Concerns/TrailRunningRules.php`.
+- Le code des filtres est dans `app/Queries/TrailIndexQuery.php` (sur spatie, avec `app/QueryBuilder/Filters/BucketsFilter.php` et `Sorts/KmEffortSort.php`), les règles de validation dans `app/Http/Requests/Trail/Concerns/TrailRunningRules.php`.
+
+## Réconciliation avec le refacto (18/12/2026)
+
+La V1 a été faite depuis le téléphone sur `develop`, pendant que le refacto du back (P0 à P2, Docker, structure Laravel 11, routes sous `/api`) restait sur la branche locale `feature/trail-map`. Les deux sont réunis dans `feature/reconcile-refactor` (back et front) :
+
+- back : la structure du refacto est gardée (Actions, `GpxService`, policies, `AvisResource`, routes des listes), avec la V1 portée dessus. Filtres sur spatie, `gpx` et `gels` dans `routes/api.php`, `images` aplaties en `string[]`, accesseurs `Attribute::get`.
+- La migration `2026_12_16_120000_trail_running_v1` ne refait plus la précision GPS ni l'index (latitude, longitude) : les migrations `100000` et `110000` du refacto s'en chargent déjà.
+- `filter[difficulty]` et les filtres numériques `<=` du refacto (`distance`, `denivele`, `time_to_complete`) sont remplacés par les tranches.
+- front : types `Trail` alignés sur la ressource (`avis?`, `avis_count`), `Avis.description` nullable, `_method` au lieu de `__method` pour la mise à jour.
 
 ## Pièges connus
 
 - **La vraie base d'Alec** correspond à `database/schema/mysql-schema.sql`, pas aux anciennes migrations. Dans ce dump, la difficulté vaut `expert/hard/moderate/easy` et `denivele` existe. La migration du back #1 gère les deux cas.
-- **Coordonnées tronquées** : l'ancienne colonne était en `decimal(8,2)`, soit environ 1 km de précision. Il faut ré-uploader le GPX des trails existants pour retrouver le point de départ exact.
-- **La migration n'a été testée que sur sqlite** : lancer `php artisan migrate` sur MySQL en local avant de merger, puis `php artisan schema:dump`.
-- **Tests back** : `phpunit.xml` utilise sqlite en mémoire. `php artisan test` donne 27 tests au vert sur la branche du back #2.
+- **Coordonnées tronquées** : l'ancienne colonne était en `decimal(8,2)`, soit environ 1 km de précision. Elle est passée en `decimal(10,7)` (migration du refacto). Lancer `php artisan trails:refresh-stats` pour recalculer le point de départ exact depuis les GPX stockés.
+- **Tests back** : sur MySQL (base `ign_map_testing`, Docker Compose), plus sur sqlite. `make test` dans le dépôt back.
+- **Après la réconciliation** : lancer `make migrate` sur la vraie base, puis `php artisan schema:dump` (voir le CLAUDE.md du back).
 - **Thème** : le label flottant des filtres s'applique à tous les `Select` (`src/theme/index.ts` et `src/mantine.css`). Dans un formulaire, le label disparaît une fois une valeur choisie.
 - **Lint** : ESLint (airbnb) n'est pas dans la CI. Une erreur existait déjà dans `TrailForm.tsx` (`values.trace`).
 - **Composer** : si `composer install` se rabat sur des clones git sources, il peut réécrire les remotes de `.git/config` du dépôt back. Vérifier `git remote -v` avant de pousser.

@@ -60,8 +60,8 @@ export const getTrail = async (id: number): Promise<Trail> =>
 
 // UPDATE
 export const updateTrail = async (id: number, data: FormData): Promise<Trail> => {
-  if (data instanceof FormData && !data.has("__method")) {
-    data.append("__method", "PUT");
+  if (data instanceof FormData && !data.has("_method")) {
+    data.append("_method", "PUT");
   }
 
   const res: AxiosResponse<Trail> = await axios.post<Trail>(`/trails/${String(id)}`, data, {
