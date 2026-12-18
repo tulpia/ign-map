@@ -1,8 +1,28 @@
 // Utils
-import { useQueryState, parseAsFloat, parseAsStringEnum } from "nuqs";
+import {
+  useQueryState,
+  parseAsArrayOf,
+  parseAsBoolean,
+  parseAsFloat,
+  parseAsString,
+  parseAsNumberLiteral,
+  parseAsStringEnum,
+} from "nuqs";
 
 // Enums
-import { TrailDifficulty, TrailMapSort } from "../api/trails/trails.enums";
+import {
+  TrailDeniveleBucket,
+  TrailDistanceBucket,
+  TrailMapSort,
+  TrailTechnicity,
+} from "../api/trails/trails.enums";
+
+const TECHNICITY_VALUES = [
+  TrailTechnicity.Roulant,
+  TrailTechnicity.PeuTechnique,
+  TrailTechnicity.Technique,
+  TrailTechnicity.TresTechnique,
+] as const;
 
 // Hook pour synchroniser le filtrage de la carte avec l'URL
 export function useQueryMapState() {
@@ -25,10 +45,26 @@ export function useQueryMapState() {
     "lng_max",
     parseAsFloat.withDefault(7.1856).withOptions(options)
   );
-  const [difficulty, setDifficulty] = useQueryState(
-    "difficulty",
-    parseAsStringEnum<TrailDifficulty>(Object.values(TrailDifficulty)).withOptions(options)
+  const [technicity, setTechnicity] = useQueryState(
+    "technicity",
+    parseAsArrayOf(parseAsNumberLiteral(TECHNICITY_VALUES)).withOptions(options)
   );
+  const [distance, setDistance] = useQueryState(
+    "distance",
+    parseAsArrayOf(parseAsStringEnum<TrailDistanceBucket>(Object.values(TrailDistanceBucket))).withOptions(
+      options
+    )
+  );
+  const [denivele, setDenivele] = useQueryState(
+    "denivele",
+    parseAsArrayOf(parseAsStringEnum<TrailDeniveleBucket>(Object.values(TrailDeniveleBucket))).withOptions(
+      options
+    )
+  );
+  const [race, setRace] = useQueryState("race", parseAsBoolean.withOptions(options));
+  // Dates "YYYY-MM-DD" (chaîne brute, pour éviter les décalages de fuseau)
+  const [raceFrom, setRaceFrom] = useQueryState("race_from", parseAsString.withOptions(options));
+  const [raceTo, setRaceTo] = useQueryState("race_to", parseAsString.withOptions(options));
   const [sort, setSort] = useQueryState(
     "sort",
     parseAsStringEnum<TrailMapSort>(Object.values(TrailMapSort)).withOptions(options)
@@ -39,13 +75,23 @@ export function useQueryMapState() {
     latMax,
     lngMin,
     lngMax,
-    difficulty,
+    technicity,
+    distance,
+    denivele,
+    race,
+    raceFrom,
+    raceTo,
     sort,
     setLatMin,
     setLatMax,
     setLngMin,
     setLngMax,
-    setDifficulty,
+    setTechnicity,
+    setDistance,
+    setDenivele,
+    setRace,
+    setRaceFrom,
+    setRaceTo,
     setSort,
   };
 }

@@ -11,10 +11,11 @@ Le but final sera d'etre une alternative axée trail de Alltrails.
 
 ### Pivot trail running (voir [pré-plan](docs/PRE-PLAN-trail-running.md))
 
-- [ ] Filtre de technicité (roulant → technique) à la place de la difficulté
-- [ ] Filtres de distance prédéfinis (< 20 km, 20-30, 30-45, 50 km, ultra, fastpack) + filtre D+
-- [ ] Km-effort, ratio D+/km et durée estimée
-- [ ] Trail marqué comme course + dates, recherche des courses
+- [x] Filtre de technicité (roulant → technique) à la place de la difficulté
+- [x] Filtres de distance prédéfinis (< 20 km, 20-30, 30-45, 50 km, ultra, fastpack) + filtre D+
+- [x] Km-effort, ratio D+/km et durée estimée
+- [x] Trail marqué comme course + dates, recherche des courses
+- [x] Fastpack : flag + étapes dans le formulaire
 - [ ] Calculateur de gels (cible g/h, catalogue Maurten / Naak / Overstims / SiS…)
 - [ ] Plans de fastpack sur plusieurs jours (étapes, refuges, bivouac)
 
