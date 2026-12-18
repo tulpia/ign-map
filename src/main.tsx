@@ -10,6 +10,7 @@ import router from "./utils/router";
 // Assets
 import "maplibre-gl/dist/maplibre-gl.css";
 import "@mantine/core/styles.css";
+import "@mantine/carousel/styles.css";
 import "@fontsource-variable/inter";
 import "./theme/swiss.css";
 import "./mantine.css";

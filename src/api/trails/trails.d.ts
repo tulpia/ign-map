@@ -1,9 +1,20 @@
 // Interfaces
 import { Avis } from "../avis/avis";
-import { FastpackSleepType, TrailDeniveleBucket, TrailDistanceBucket, TrailTechnicity } from "./trails.enums";
+import {
+  FastpackSleepType,
+  TrailDeniveleBucket,
+  TrailDistanceBucket,
+  TrailTechnicity,
+} from "./trails.enums";
 
 export interface TrailStats {
   denivele: number;
+  // Calculés depuis le GPX ; null sur les anciens trails tant que trails:refresh-stats n'a pas tourné
+  denivele_negatif: number | null;
+  altitude_min: number | null;
+  altitude_max: number | null;
+  // Départ et arrivée à moins de 200 m
+  is_loop: boolean | null;
   latitude: number;
   longitude: number;
   technicity: TrailTechnicity;
@@ -42,6 +53,15 @@ export interface TrailStage {
   sleep_type: FastpackSleepType | null;
 }
 
+// Commune et département du point de départ (géocodage inverse IGN), null si introuvable
+export interface TrailLocation {
+  city: string | null;
+  department: string | null;
+}
+
+// Nombre d'avis par note
+export type AvisDistribution = Record<"1" | "2" | "3" | "4" | "5", number>;
+
 export interface Trail {
   id: number;
   user_id: number;
@@ -49,6 +69,7 @@ export interface Trail {
   description: string;
   trace: string;
   images: Array<string>;
+  location: TrailLocation;
   stats: TrailStats;
   is_race: boolean;
   race: TrailRace | null;
@@ -57,6 +78,8 @@ export interface Trail {
   /** Only on the detail endpoint, or on the list with `include=avis`. */
   avis?: Avis[];
   avis_count: number;
+  /** Only when `avis` is loaded (detail endpoint). */
+  avis_distribution?: AvisDistribution;
   /** Average note, rounded to 1 decimal; null when there is no review. */
   avis_note: number | null;
 }
