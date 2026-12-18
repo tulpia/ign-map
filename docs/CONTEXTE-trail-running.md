@@ -2,7 +2,7 @@
 
 > À lire avant de reprendre le travail sur le pivot trail running (humain ou agent).
 > Vision et priorités : [PRE-PLAN-trail-running.md](./PRE-PLAN-trail-running.md). Ce fichier liste les **décisions prises**, **l'état** et les **pièges**.
-> Dernière mise à jour : 18/12/2026.
+> Dernière mise à jour : 18/12/2026, après le merge des 4 PR de la V1.
 
 ## Décisions validées par Alec
 
@@ -14,7 +14,7 @@
 - **Durée** : `time_to_complete` devient optionnel. Sinon on l'estime depuis le km-effort (`km + D+/100`) à **9 min par km-effort**.
 - **Git flow** : `feature/*` part de `develop`, PR vers `develop`. `master` ne reçoit que des `release/*` et des `hotfix/*`.
 
-## État (18/12/2026)
+## État (18/12/2026) : V1 mergée dans develop
 
 | PR | Branche | Contenu | Base |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@
 | [back #2](https://github.com/tulpia/ign-map-backend/pull/2) | `feature/gel-catalogue-gpx` | catalogue de gels (`GET /gels`), `GET /trails/{id}/gpx` | back #1 |
 | [front #10](https://github.com/tulpia/ign-map/pull/10) | `feature/gel-calculator` | fiche trail, plan glucides, bouton GPX | front #9 |
 
-**Ordre de merge** : back #1, front #9, back #2, front #10. Les PR #2 et #10 sont empilées sur les deux premières : une fois leur base mergée, repointer leur base sur `develop`.
+Les 4 PR ont été mergées dans `develop` le 18/12/2026, sans release vers `master` pour l'instant.
 
 ### Contrat d'API (back #1)
 
