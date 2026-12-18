@@ -1,0 +1,55 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border: 2px solid #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  background: #1a1a1a;
+  white-space: nowrap;
+}
+
+.badge[data-variant="start"] {
+  background: #2f9e44;
+}
+
+.badge[data-variant="finish"] {
+  background: #1a1a1a;
+}
+
+.badge[data-variant="km"] {
+  min-width: 18px;
+  height: 16px;
+  padding: 0 3px;
+  border: 1px solid #1a1a1a;
+  font-size: 10px;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+.badge[data-variant="aid"] {
+  background: #1c7ed6;
+}
+
+.badge[data-variant="cutoff"] {
+  background: #e8590c;
+}
+
+.badge[data-variant="stage"] {
+  background: #5f3dc4;
+}
+
+.hovered {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #e30613;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}

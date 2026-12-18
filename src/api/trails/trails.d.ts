@@ -115,3 +115,17 @@ export interface TrailMapFilters {
   race_from?: string | null;
   race_to?: string | null;
 }
+
+// GET /trails/{id}/geojson : tracé simplifié (≤ 2 000 points) pour la carte et le profil
+export interface TrailGeojson {
+  type: "Feature";
+  geometry: {
+    type: "LineString";
+    // [lng, lat, altitude] ; altitude null si le GPX n'en a pas
+    coordinates: Array<[number, number, number | null]>;
+  };
+  properties: {
+    // Distance cumulée en km, une par point
+    distances: number[];
+  };
+}

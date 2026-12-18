@@ -3,12 +3,13 @@ import { ReactNode, useEffect, useRef } from "react";
 import MapGL, {
   AttributionControl,
   Layer,
+  MapLayerMouseEvent,
   MapRef,
   NavigationControl,
   Source,
   ViewStateChangeEvent,
 } from "react-map-gl/maplibre";
-import type { StyleSpecification } from "maplibre-gl";
+import type { PaddingOptions, StyleSpecification } from "maplibre-gl";
 import { BASE_LAYERS, OVERLAY_IDS, OVERLAYS, TERRAIN_SOURCE } from "./layers";
 
 // Components
@@ -27,15 +28,45 @@ interface MapProps {
   style?: React.CSSProperties;
   bounds?: MapBounds;
   onMoveEnd?: (bounds: MapBounds) => void;
+  // Marge autour de `bounds` au premier affichage (ex. pour laisser la place au profil)
+  boundsPadding?: number | PaddingOptions;
+  // Carte dans une page qui défile : un doigt fait défiler la page, deux doigts (ou Ctrl + molette)
+  // déplacent / zooment la carte
+  cooperativeGestures?: boolean;
+  onMouseMove?: (event: MapLayerMouseEvent) => void;
+  onMouseLeave?: (event: MapLayerMouseEvent) => void;
+  // Contenu posé sur la carte (hors du canvas : ses événements ne remontent pas à la carte)
+  overlay?: ReactNode;
+  // Hauteur réservée en bas de la carte (ex. profil en surimpression) : le sélecteur de calques
+  // et l'attribution remontent d'autant, en px
+  bottomInset?: number;
 }
 
 // Style vide : les fonds et surcouches sont ajoutés comme <Source> / <Layer>
 const EMPTY_STYLE: StyleSpecification = { version: 8, sources: {}, layers: [] };
 
+// Messages des gestes coopératifs, en français
+const COOPERATIVE_LOCALE = {
+  "CooperativeGesturesHandler.WindowsHelpText": "Ctrl + molette pour zoomer sur la carte",
+  "CooperativeGesturesHandler.MacHelpText": "⌘ + molette pour zoomer sur la carte",
+  "CooperativeGesturesHandler.MobileHelpText": "Deux doigts pour déplacer la carte",
+};
+
 const TERRAIN_PITCH = 60;
 const TERRAIN_EXAGGERATION = 1.3;
 
-function Map({ children, style, bounds, onMoveEnd }: MapProps) {
+function Map({
+  children,
+  style,
+  bounds,
+  onMoveEnd,
+  boundsPadding,
+  cooperativeGestures,
+  onMouseMove,
+  onMouseLeave,
+  overlay,
+  bottomInset,
+}: MapProps) {
   const mapRef = useRef<MapRef>(null);
   const layers = useMapLayers();
   const base = BASE_LAYERS[layers.base];
@@ -62,14 +93,28 @@ function Map({ children, style, bounds, onMoveEnd }: MapProps) {
   return (
     <div
       className="ignMap"
-      style={{ position: "relative", height: "100%", width: "100%", ...style }}
+      style={
+        {
+          position: "relative",
+          height: "100%",
+          width: "100%",
+          "--map-bottom-inset": `${String(bottomInset ?? 0)}px`,
+          ...style,
+        } as React.CSSProperties
+      }
     >
       <MapGL
         ref={mapRef}
-        initialViewState={bounds ? { bounds } : { longitude: 6.43, latitude: 45.97, zoom: 13 }}
+        initialViewState={
+          bounds
+            ? { bounds, fitBoundsOptions: { padding: boundsPadding } }
+            : { longitude: 6.43, latitude: 45.97, zoom: 13 }
+        }
         mapStyle={EMPTY_STYLE}
         style={{ height: "100%", width: "100%" }}
-        scrollZoom={false}
+        scrollZoom={Boolean(cooperativeGestures)}
+        cooperativeGestures={cooperativeGestures}
+        locale={cooperativeGestures ? COOPERATIVE_LOCALE : undefined}
         maxZoom={18}
         maxPitch={75}
         attributionControl={false}
@@ -79,6 +124,8 @@ function Map({ children, style, bounds, onMoveEnd }: MapProps) {
             : undefined
         }
         onMoveEnd={handleMoveEnd}
+        onMouseMove={onMouseMove}
+        onMouseLeave={onMouseLeave}
       >
         {/* Surcouches, toujours montées (masquées si inactives) pour garder l'ordre des calques */}
         {OVERLAY_IDS.map((id) => (
@@ -128,7 +175,8 @@ function Map({ children, style, bounds, onMoveEnd }: MapProps) {
         {children}
       </MapGL>
 
-      <LayerSwitcher layers={layers} />
+      {overlay}
+      <LayerSwitcher layers={layers} bottomOffset={bottomInset} />
     </div>
   );
 }
@@ -138,6 +186,12 @@ Map.defaultProps = {
   style: {},
   bounds: undefined,
   onMoveEnd: undefined,
+  boundsPadding: undefined,
+  cooperativeGestures: false,
+  onMouseMove: undefined,
+  onMouseLeave: undefined,
+  overlay: null,
+  bottomInset: 0,
 };
 
 export default Map;

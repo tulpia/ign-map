@@ -6,6 +6,7 @@ import {
   createTrail,
   deleteTrail,
   getTrail,
+  getTrailGeojson,
   getTrails,
   getUserTrails,
   updateTrail,
@@ -69,6 +70,14 @@ export const trailQuery = (id: string | number) => ({
   queryKey: ["trails", String(id)] as const,
   queryFn: () => getTrail(Number(id)),
   retry: false,
+});
+
+// Tracé simplifié : ne change qu'avec le trail (le back le met en cache sur updated_at)
+export const trailGeojsonQuery = (id: number) => ({
+  queryKey: ["trails", String(id), "geojson"] as const,
+  queryFn: () => getTrailGeojson(id),
+  retry: false,
+  staleTime: Infinity,
 });
 
 // DELETE

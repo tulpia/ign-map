@@ -48,3 +48,9 @@
 .ignMap .maplibregl-ctrl-attrib-button {
   border-radius: 0;
 }
+
+/* Contrôles du bas remontés au-dessus d'un contenu en surimpression (profil de la fiche trail) */
+.ignMap .maplibregl-ctrl-bottom-left,
+.ignMap .maplibregl-ctrl-bottom-right {
+  bottom: var(--map-bottom-inset, 0px);
+}
