@@ -2,6 +2,8 @@
 
 Code conventions, architecture and workflow are described in [GEMINI.MD](./GEMINI.MD): read it before any change.
 
+Trail running pivot (decisions, open PRs, API contract, pitfalls, what's left): read [docs/CONTEXTE-trail-running.md](./docs/CONTEXTE-trail-running.md) before working on trails, filters, races, fastpack or gels.
+
 ## Git Flow
 
 This repository follows the git flow model:
