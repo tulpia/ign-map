@@ -3,6 +3,9 @@ import { Group, Image, Text, Stack } from "@mantine/core";
 import { IconRoute, IconTrekking, IconTrendingUp } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
 
+// Utils
+import { formatKm } from "../../../utils/trail";
+
 // Enums
 import { TRAIL_TECHNICITY_LABELS } from "../../../api/trails/trails.enums";
 
@@ -22,7 +25,7 @@ function Trail({ trail }: { trail: TrailInterface }) {
           <Group gap="sm">
             <Text className={classes.trailIcon}>
               <IconRoute />
-              <span>{trail.stats.distance}km</span>
+              <span>{formatKm(trail.stats.distance)} km</span>
             </Text>
             <Text className={classes.trailIcon}>
               <IconTrendingUp />

@@ -5,7 +5,7 @@ import { Card, Group, Image, Text } from "@mantine/core";
 import TrailBadges from "../TrailBadges";
 
 // Utils
-import { formatDuration } from "../../../utils/trail";
+import { formatDuration, formatKm } from "../../../utils/trail";
 
 // Interfaces
 import { Trail } from "../../../api/trails/trails";
@@ -47,7 +47,7 @@ function TrailCard({
       </Text>
 
       <Group gap="xs" mt={4} mb="xs">
-        <Text size="sm">{trail.stats.distance} km</Text>
+        <Text size="sm">{formatKm(trail.stats.distance)} km</Text>
         <Text size="sm">{trail.stats.denivele} m D+</Text>
         <Text size="sm" c="dimmed">
           {trail.stats.km_effort} km-effort · ~{formatDuration(trail.stats.estimated_time)}

@@ -31,3 +31,11 @@ export const formatRaceDate = (iso: string): string =>
     month: "long",
     year: "numeric",
   });
+
+// 15.0235 -> "15", 28.46 -> "28,5"
+export const formatKm = (km: number): string =>
+  (Math.round(km * 10) / 10).toLocaleString("fr-FR", { maximumFractionDigits: 1 });
+
+// 1875 -> "1,9 L"
+export const formatLiters = (ml: number): string =>
+  `${(Math.round(ml / 100) / 10).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} L`;
